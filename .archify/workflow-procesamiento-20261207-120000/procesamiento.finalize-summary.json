@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "workflow",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\candidate.json",
+    "sha256": "538701ee00a5cfdc7e74b9d576465be9469e6f05af1bf39078aa7d57edb8d609",
+    "bytes": 2208
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\procesamiento.html",
+    "sha256": "f4102c2ba0a6e171dd868e30decc436a9b5a5d6112eba248dd439c6ab73be0de",
+    "bytes": 935904
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\procesamiento.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\procesamiento.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\procesamiento.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 6916,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

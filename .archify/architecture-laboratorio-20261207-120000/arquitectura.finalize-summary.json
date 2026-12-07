@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\candidate.json",
+    "sha256": "53d44eeaa80f1d074d9787a0c052211753175a78ff1aebd315b246909d33e829",
+    "bytes": 1494
+  },
+  "artifact": {
+    "path": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\arquitectura.html",
+    "sha256": "5b027155b5f1cb90556c92c98027966a9defb61496311124153fc355ccb38d94",
+    "bytes": 936068
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\arquitectura.finalize.json",
+    "summaryReceipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\arquitectura.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\arquitectura.browser-check.json"
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5615,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

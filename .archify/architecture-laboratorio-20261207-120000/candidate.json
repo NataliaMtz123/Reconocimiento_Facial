@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Arquitectura del laboratorio facial",
+    "output": ".archify/architecture-laboratorio-20261207-120000/arquitectura.html",
+    "locale": "es",
+    "quality_profile": "showcase"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Navegador",
+      "sublabel": "Cámara, archivo y visor"
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "Flask",
+      "sublabel": "Consentimiento y verificación"
+    },
+    {
+      "id": "vision",
+      "type": "backend",
+      "label": "OpenCV + FaceNet",
+      "sublabel": "Detección e inferencia TensorFlow"
+    },
+    {
+      "id": "sqlite",
+      "type": "database",
+      "label": "SQLite",
+      "sublabel": "Perfiles, vectores e historial"
+    }
+  ],
+  "connections": [
+    {
+      "id": "browser-api",
+      "from": "browser",
+      "to": "api",
+      "label": "Foto autorizada"
+    },
+    {
+      "id": "api-vision",
+      "from": "api",
+      "to": "vision",
+      "label": "Procesar captura"
+    },
+    {
+      "id": "api-sqlite",
+      "from": "api",
+      "to": "sqlite",
+      "label": "Leer y escribir"
+    },
+    {
+      "id": "vision-api",
+      "from": "vision",
+      "to": "api",
+      "label": "Vector de 512 valores"
+    },
+    {
+      "id": "api-browser",
+      "from": "api",
+      "to": "browser",
+      "label": "Resultado o visor"
+    }
+  ]
+}

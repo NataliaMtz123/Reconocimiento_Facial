@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3fbd33b6-2e4b-4515-b672-93de59fda9e8",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\candidate.json",
+  "output": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\architecture-laboratorio-20261207-120000\\arquitectura.html",
+  "specification": {
+    "sha256": "53d44eeaa80f1d074d9787a0c052211753175a78ff1aebd315b246909d33e829",
+    "bytes": 1494
+  },
+  "artifact": {
+    "sha256": "5b027155b5f1cb90556c92c98027966a9defb61496311124153fc355ccb38d94",
+    "bytes": 936068
+  }
+}

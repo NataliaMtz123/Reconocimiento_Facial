@@ -1,0 +1,6 @@
+<div class="panel-grid">
+<section class="surface prose"><h2>Modelo de inferencia</h2><dl class="facts"><dt>Modelo</dt><dd>{{ model }}</dd><dt>Entrenamiento</dt><dd>VGGFace2</dd><dt>Entrada</dt><dd>RGB, 1 × 160 × 160 × 3, float32</dd><dt>Salida publicada</dt><dd>512 componentes por rostro</dd><dt>Motor</dt><dd>{{ runtime.tensorflow }}</dd><dt>Estado</dt><dd>{{ runtime.model }}</dd></dl>
+<p>La arquitectura Inception-ResNet-v1 combina convoluciones con conexiones residuales. Keras carga los pesos y TensorFlow realiza la inferencia.</p></section>
+<section class="surface prose"><h2>Privacidad y alcance</h2><p>FaceVector AI es un prototipo educativo de verificación voluntaria uno a uno. Requiere consentimiento y funciona en este equipo.</p>
+<ul><li>SQLite cifra las referencias nuevas y migradas. La clave se conserva localmente.</li><li>Las imágenes se procesan en memoria. La cámara se detiene al salir del módulo.</li><li>Eliminar un perfil elimina sus referencias, consentimientos e historial activos.</li><li>La pose y expresión se confirman manualmente. La métrica no representa certeza de identidad y la aplicación carece de detección de suplantación.</li></ul></section>
+</div>

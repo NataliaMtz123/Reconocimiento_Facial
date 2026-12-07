@@ -1,0 +1,34 @@
+{% from 'components.html' import camera %}
+<form id="operation" data-action="vectores" class="capture-grid">
+  {{ camera() }}
+  <section class="surface">
+    <h2>Muestra autorizada</h2><p class="muted">Procesa una foto de prueba. Para comparar, carga una segunda muestra autorizada después de la primera.</p>
+    <label for="vector-target" class="form-label">Muestra</label><select class="form-select" id="vector-target"><option value="A">Vector A</option><option value="B">Vector B</option></select>
+    <label for="imagen" class="form-label mt-3">Cargar fotografía</label><input class="form-control" type="file" id="imagen" accept="image/jpeg,image/png,image/webp">
+    <label class="check my-3"><input id="consentimiento" type="checkbox" name="consentimiento" value="si" required> Tengo autorización para procesar esta muestra con fines educativos.</label>
+    <button id="submit" type="submit" class="btn btn-primary">Generar tensor y vector</button>
+    <div id="status" class="status" role="status" hidden></div>
+  </section>
+</form>
+<section class="surface" id="analysis" hidden>
+  <div class="section-heading"><h2>Etapas de procesamiento</h2><label>Inspeccionar <select id="active-vector" class="form-select form-select-sm"><option>A</option><option disabled>B</option></select></label></div>
+  <div class="pipeline" id="pipeline"></div>
+  <div class="vector-metrics" id="vector-metrics"></div>
+  <details class="technical"><summary>Inspeccionar el tensor float32</summary>
+    <div class="d-flex align-items-center gap-2 flex-wrap my-2"><label for="tensor-y">Fila</label><input id="tensor-y" type="number" min="0" max="159" value="0"><label for="tensor-x">Columna</label><input id="tensor-x" type="number" min="0" max="159" value="0"></div><output id="tensor-output"></output>
+  </details>
+  <section class="visualization">
+    <div class="section-heading"><h3>Componentes del embedding</h3><label>Gráfica <select id="chart-mode" class="form-select form-select-sm"><option value="line">Líneas</option><option value="bar">Barras</option><option value="histogram">Histograma</option><option value="heatmap">Mapa de calor</option></select></label></div>
+    <div class="chart-box tall" id="chart-container"><canvas id="vector-chart" role="img" aria-label="Visualización de componentes"></canvas></div>
+    <div id="heatmap" class="heatmap" role="img" aria-label="Mapa de calor del vector" hidden></div>
+    <output id="compare-output"></output>
+  </section>
+  <details class="technical"><summary>Tabla de valores numéricos</summary>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Componente</th><th>Vector mostrado</th><th id="second-column" hidden>Otro vector</th></tr></thead><tbody id="vector-values"></tbody></table></div>
+    <div class="d-flex gap-2 align-items-center"><button class="btn btn-sm btn-outline-secondary" id="prev-values" type="button">Anterior</button><output id="value-page"></output><button class="btn btn-sm btn-outline-secondary" id="next-values" type="button">Siguiente</button></div>
+  </details>
+  <label class="check my-3"><input id="export-consent" type="checkbox"> Tengo autorización para exportar los vectores de prueba mostrados.</label>
+  <button id="export-json" class="btn btn-outline-primary" type="button" disabled>Exportar JSON</button>
+  <button id="export-csv" class="btn btn-outline-primary" type="button" disabled>Exportar CSV</button>
+</section>
+<section class="surface prose"><h2>De una imagen a un embedding</h2><p>Una imagen digital codifica colores. La matriz de píxeles organiza esos colores por filas y columnas. El tensor añade un eje de lote y canales RGB y convierte sus valores a números normalizados. La red aprende características faciales a partir de ejemplos y las resume en un embedding que se puede comparar matemáticamente.</p><a href="/laboratorio">Explorar las fórmulas en el laboratorio</a></section>

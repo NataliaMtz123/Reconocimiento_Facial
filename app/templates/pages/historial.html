@@ -1,0 +1,13 @@
+{% from 'components.html' import history_table %}
+<section class="surface">
+  <div class="section-heading"><h2>Operaciones registradas</h2><a class="btn btn-outline-primary" href="{{ url_for('ui.report',**selected) }}"><i class="bi bi-download" aria-hidden="true"></i> Reporte CSV</a></div>
+  <form class="filter-row" method="get">
+    <label>Perfil <select name="perfil" class="form-select"><option value="">Todos</option>{% for person in profiles %}<option value="{{ person.id }}" {% if selected.perfil==person.id %}selected{% endif %}>{{ person.name }}</option>{% endfor %}</select></label>
+    <label>Desde <input type="date" name="desde" class="form-control" value="{{ selected.desde }}"></label>
+    <label>Hasta <input type="date" name="hasta" class="form-control" value="{{ selected.hasta }}"></label>
+    <label>Resultado <select name="resultado" class="form-select"><option value="">Todos</option>{% for value,label in labels.items() %}<option value="{{ value }}" {% if selected.resultado==value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+    <button class="btn btn-outline-primary">Aplicar filtros</button>
+  </form>
+  {{ history_table(history,labels,true) }}
+  <p class="small muted mb-0">La tabla muestra hasta 500 operaciones. El reporte incluye todos los resultados filtrados y omite alias, fotografías y vectores.</p>
+</section>

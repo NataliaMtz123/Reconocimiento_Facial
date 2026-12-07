@@ -1,0 +1,58 @@
+{% from 'components.html' import camera, empty %}
+{% if personal %}
+<div class="capture-grid smart-verification" id="smart-verification">
+  <div>
+    {{ camera(true) }}
+    <section class="surface quality-panel">
+      <h2>Calidad del encuadre</h2>
+      <div class="quality-grid"><span>Detección <strong id="live-face">En espera</strong></span><span>Iluminación <strong id="live-light">—</strong></span><span>Nitidez <strong id="live-sharpness">—</strong></span></div>
+      <p id="live-guidance" class="mt-3 mb-0" aria-live="polite">Activa la cámara y mantén tu rostro centrado con luz frontal.</p>
+    </section>
+  </div>
+  <div class="verification-column">
+    <section class="surface">
+      <div class="section-heading">
+        <h2><i class="bi bi-person-check" aria-hidden="true"></i> Sesión personal</h2>
+        <button type="button" id="unbind-profile" class="btn btn-outline-secondary btn-sm">Desvincular</button>
+      </div>
+      <p class="mb-1"><strong>{{ personal.name }}</strong></p>
+      <p class="small mb-0">{{ personal.refs }} referencia(s) autorizada(s) para esta sesión.</p>
+    </section>
+    <section class="surface">
+      <div class="section-heading"><h2>Resultado de verificación</h2><span class="badge-soft" id="live-status" role="status">Cámara desactivada</span></div>
+      <p id="live-result-detail" class="muted">El resultado aparecerá al detectar un rostro estable y con calidad suficiente.</p>
+      <p id="live-elapsed" class="small muted" hidden></p>
+      <div id="live-result" hidden>
+        <div class="similarity-heading"><strong id="live-index"></strong><small>Índice visual · escala 0 a 100</small></div>
+        <progress id="live-score" class="similarity-meter" max="100" value="0" aria-label="Índice visual de similitud"></progress>
+        <dl id="live-metrics" class="facts"></dl>
+        <a id="live-explore" class="btn btn-outline-primary" href="/vectores"><i class="bi bi-activity" aria-hidden="true"></i> Explorar esta verificación</a>
+      </div>
+      <div id="status" class="status" role="alert" hidden></div>
+    </section>
+    <section class="surface">
+      <details><summary>Verificar con una fotografía autorizada</summary>
+        <form id="verify-file" class="pt-3">
+          <label for="imagen" class="form-label">Fotografía de prueba</label>
+          <input type="file" id="imagen" class="form-control" accept="image/jpeg,image/png,image/webp" required>
+          <button type="submit" class="btn btn-outline-primary mt-3">Verificar fotografía</button>
+        </form>
+      </details>
+    </section>
+  </div>
+</div>
+{% elif profiles %}
+<section class="surface prose">
+  <h2>Vincular una sesión personal</h2>
+  <p class="muted">Elige tu perfil una vez. Durante la sesión, la cámara comparará cada nueva activación con ese perfil.</p>
+  <form id="bind-profile">
+    <label for="perfil" class="form-label">Tu perfil registrado</label>
+    <select id="perfil" name="perfil" class="form-select" required><option value="">Selecciona tu perfil</option>{% for profile in profiles %}<option value="{{ profile.id }}">{{ profile.name }} · {{ profile.refs }} ref.</option>{% endfor %}</select>
+    <label class="check my-3"><input name="consentimiento" type="checkbox" value="si" required> Soy titular de este perfil y autorizo la verificación facial local y su historial durante la sesión.</label>
+    <button type="submit" class="btn btn-primary">Vincular mi perfil</button>
+  </form>
+  <div id="status" class="status" role="alert" hidden></div>
+</section>
+{% else %}
+<section class="surface">{{ empty('person-plus','Aún no hay perfiles','Registra un perfil voluntario para realizar una comparación.', '/registro','Registrar perfil') }}</section>
+{% endif %}

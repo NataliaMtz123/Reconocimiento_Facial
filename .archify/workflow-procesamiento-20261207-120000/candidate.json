@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Procesamiento de una fotografía aceptada",
+    "output": ".archify/workflow-procesamiento-20261207-120000/procesamiento.html",
+    "locale": "es",
+    "quality_profile": "showcase"
+  },
+  "lanes": [
+    {
+      "id": "local",
+      "label": "Procesamiento local"
+    }
+  ],
+  "mainPath": [
+    "image",
+    "detect",
+    "crop",
+    "quality",
+    "tensor",
+    "infer",
+    "output"
+  ],
+  "nodes": [
+    {
+      "id": "image",
+      "lane": "local",
+      "col": 0,
+      "type": "frontend",
+      "label": "Leer fotografía",
+      "sublabel": "JPG, PNG o WebP"
+    },
+    {
+      "id": "detect",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "Detectar un rostro",
+      "sublabel": "Cascada Haar de OpenCV"
+    },
+    {
+      "id": "crop",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "Recortar y redimensionar",
+      "sublabel": "160 × 160 RGB"
+    },
+    {
+      "id": "quality",
+      "lane": "local",
+      "col": 0,
+      "type": "security",
+      "label": "Validar calidad",
+      "sublabel": "Tamaño, luz y nitidez"
+    },
+    {
+      "id": "tensor",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "Construir tensor",
+      "sublabel": "float32 de −1 a 1"
+    },
+    {
+      "id": "infer",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "Inferir con FaceNet",
+      "sublabel": "TensorFlow y Keras"
+    },
+    {
+      "id": "output",
+      "lane": "local",
+      "col": 0,
+      "type": "backend",
+      "label": "Validar embedding",
+      "sublabel": "512 valores finitos"
+    }
+  ],
+  "edges": [
+    {
+      "id": "paso-0",
+      "from": "image",
+      "to": "detect"
+    },
+    {
+      "id": "paso-1",
+      "from": "detect",
+      "to": "crop"
+    },
+    {
+      "id": "paso-2",
+      "from": "crop",
+      "to": "quality"
+    },
+    {
+      "id": "paso-3",
+      "from": "quality",
+      "to": "tensor"
+    },
+    {
+      "id": "paso-4",
+      "from": "tensor",
+      "to": "infer"
+    },
+    {
+      "id": "paso-5",
+      "from": "infer",
+      "to": "output"
+    }
+  ]
+}

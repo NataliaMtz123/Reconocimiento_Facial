@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "54616547-d0ad-4ca7-83d3-f157e0d7b72b",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\candidate.json",
+  "output": "C:\\Users\\natas\\Documents\\Reconocimiento Facial\\.archify\\workflow-procesamiento-20261207-120000\\procesamiento.html",
+  "specification": {
+    "sha256": "538701ee00a5cfdc7e74b9d576465be9469e6f05af1bf39078aa7d57edb8d609",
+    "bytes": 2208
+  },
+  "artifact": {
+    "sha256": "f4102c2ba0a6e171dd868e30decc436a9b5a5d6112eba248dd439c6ab73be0de",
+    "bytes": 935904
+  }
+}

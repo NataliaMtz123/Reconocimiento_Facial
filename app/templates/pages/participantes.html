@@ -1,0 +1,22 @@
+{% from 'components.html' import empty %}
+<section class="surface">
+  <div class="section-heading"><h2>Directorio local</h2><a class="btn btn-primary" href="/registro"><i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo perfil</a></div>
+  <form class="filter-row" method="get">
+    <label>Buscar por alias <input class="form-control" name="q" type="search" value="{{ search }}" maxlength="100"></label>
+    <label>Estado <select class="form-select" name="estado"><option value="">Todos</option><option value="completo" {% if state=='completo' %}selected{% endif %}>Completo</option><option value="anterior" {% if state=='anterior' %}selected{% endif %}>Registro anterior</option></select></label>
+    <button class="btn btn-outline-primary">Filtrar</button>
+  </form>
+  {% if profiles %}
+  <div class="table-responsive"><table class="table align-middle"><thead><tr><th>Alias</th><th>Registro UTC</th><th>Referencias</th><th>Vectores</th><th>Estado</th><th>Acciones</th></tr></thead>
+  <tbody>{% for person in profiles %}<tr><td>
+    <details><summary>{{ person.name }} · #{{ person.id }}</summary><p class="detail-copy">{{ person.description or 'Sin descripción' }}<br>{{ person.model }}<br>Actualizado: {{ person.updated_at or person.consent_at }} UTC.</p></details>
+  </td><td>{{ person.consent_at }}</td><td>{{ person.refs }}</td><td>{{ person.refs }}</td>
+  <td><span class="badge-soft">{{ 'Completo' if person.refs == 8 else 'Registro anterior' }}</span></td>
+  <td><div class="d-flex gap-2"><a class="btn btn-sm btn-outline-primary" href="/registro?actualizar={{ person.id }}">Actualizar</a><button class="btn btn-sm btn-outline-danger delete" type="button" data-id="{{ person.id }}" data-name="{{ person.name }}">Eliminar</button></div></td></tr>{% endfor %}</tbody></table></div>
+  {% else %}{{ empty('people','Sin perfiles en esta vista','Revisa los filtros o registra un perfil nuevo.') }}{% endif %}
+  {% if total_pages > 1 %}<nav class="pagination-row" aria-label="Páginas de perfiles">
+    {% if paging > 1 %}<a href="{{ url_for('ui.page_view',page=page,p=paging-1,q=search,estado=state) }}">Anterior</a>{% endif %}
+    <span>Página {{ paging }} de {{ total_pages }}</span>
+    {% if paging < total_pages %}<a href="{{ url_for('ui.page_view',page=page,p=paging+1,q=search,estado=state) }}">Siguiente</a>{% endif %}
+  </nav>{% endif %}
+</section>

@@ -1,0 +1,31 @@
+{% from 'components.html' import history_table %}
+<section class="hero">
+  <div><span class="hero-label"><i class="bi bi-cpu" aria-hidden="true"></i> Flujos de trabajo</span>
+    <h2>Inteligencia facial en tu equipo</h2>
+    <p>Registra referencias, realiza verificaciones individuales y explora la salida de FaceNet.</p>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-primary" href="/registro"><i class="bi bi-person-plus" aria-hidden="true"></i> Registrar perfil</a>
+      <a class="btn btn-hero" href="/verificacion">Verificar rostro</a><a class="btn btn-hero" href="/vectores">Explorar vectores</a>
+    </div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><img src="{{ url_for('static', filename='marca.svg') }}" alt=""></div>
+</section>
+<section class="stat-grid" aria-label="Indicadores del sistema">
+{% for label,value,icon in [
+ ('Perfiles registrados',stats.profiles,'people'),('Referencias almacenadas',stats.refs,'collection'),
+ ('Vectores contabilizados',stats.vectors,'diagram-3'),('Verificaciones',stats.checks,'shield-check'),
+ ('Coincidencias',stats.matches,'check-circle'),('Sin coincidencia',stats.negative,'x-circle'),
+ ('No concluyentes',stats.inconclusive,'dash-circle'),('Tiempo promedio',('%.1f ms'|format(stats.average) if stats.average is not none else '—'),'stopwatch')
+] %}
+<article class="surface stat"><i class="bi bi-{{ icon }}" aria-hidden="true"></i><span>{{ label }}</span><strong>{{ value }}</strong></article>
+{% endfor %}
+</section>
+<section class="surface runtime"><h2>Estado del entorno</h2>
+  <div><span><b>TensorFlow</b>{{ stats.runtime.tensorflow }}</span><span><b>FaceNet</b>{{ stats.runtime.model }}</span><span><b>SQLite</b>{{ stats.database }}</span></div>
+</section>
+<section id="dashboard-charts" class="chart-grid" data-stats='{{ stats|tojson }}'>
+{% for key,title,available in [('activity','Actividad de verificaciones',stats.activity),('results','Distribución de resultados',stats.checks),('references','Referencias por perfil',stats.references),('timings','Tiempos de procesamiento registrados',stats.timings)] %}
+<div class="surface"><h2>{{ title }}</h2>{% if available %}<div class="chart-box"><canvas data-chart="{{ key }}" role="img" aria-label="{{ title }}"></canvas></div>{% else %}<p class="chart-empty">Los datos aparecerán después de completar operaciones en este módulo.</p>{% endif %}</div>
+{% endfor %}
+</section>
+<section class="surface"><div class="section-heading"><h2>Verificaciones recientes</h2><a href="/historial">Ver historial</a></div>{{ history_table(history, labels) }}</section>

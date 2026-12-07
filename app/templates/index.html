@@ -1,0 +1,50 @@
+{% set title, icon, subtitle = pages[page] %}
+<!doctype html>
+<html lang="es" data-bs-theme="light">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · FaceVector AI</title>
+  <link rel="icon" href="{{ url_for('static', filename='marca.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/icons.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+  {% if page in ('registro','verificacion','vectores') %}<script defer src="{{ url_for('static', filename='capture.js') }}"></script>{% endif %}
+  {% if page == 'verificacion' %}<script defer src="{{ url_for('static', filename='verification.js') }}"></script>{% endif %}
+  {% if page == 'vectores' %}<script defer src="{{ url_for('static', filename='vectors.js') }}"></script>{% endif %}
+</head>
+<body data-page="{{ page }}">
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<div class="shell">
+  <aside class="sidebar" id="navigation">
+    <a class="brand" href="/"><img src="{{ url_for('static', filename='marca.svg') }}" alt=""><span>FaceVector <b>AI</b></span></a>
+    <nav aria-label="Navegación principal">
+      {% for key, (label, graphic, _) in pages.items() %}
+      <a href="{{ '/' if key == 'inicio' else '/' ~ key }}" title="{{ label }}" aria-label="{{ label }}" {% if page == key %}aria-current="page"{% endif %}>
+        <i class="bi bi-{{ graphic }}" aria-hidden="true"></i><span>{{ label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <div class="local"><i class="bi bi-hdd-network" aria-hidden="true"></i><span>Procesamiento local</span></div>
+  </aside>
+  <div class="body-column">
+    <header class="topbar">
+      <div><button class="icon-btn" id="nav-toggle" type="button" aria-label="Alternar menú" aria-controls="navigation"><i class="bi bi-layout-sidebar" aria-hidden="true"></i></button><span class="top-module">{{ title }}</span></div>
+      <div><span class="live-label"><span></span> Sesión local</span><button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar modo de color"><i class="bi bi-moon-stars" aria-hidden="true"></i></button></div>
+    </header>
+    <main id="contenido" class="workspace">
+      <header class="page-header"><h1>{{ title }}</h1><p>{{ subtitle }}</p></header>
+      {% include 'pages/' ~ page ~ '.html' %}
+    </main>
+  </div>
+</div>
+<div id="toast-zone" class="toast-zone" aria-live="polite" aria-atomic="true"></div>
+<dialog id="confirm-dialog">
+  <form method="dialog">
+    <h2 id="confirm-title">Confirmar eliminación</h2><p id="confirm-message"></p>
+    <div class="d-flex gap-2 justify-content-end"><button class="btn btn-outline-secondary" value="cancelar" autofocus>Cancelar</button><button class="btn btn-danger" value="aceptar">Eliminar</button></div>
+  </form>
+</dialog>
+</body></html>

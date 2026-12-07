@@ -1,0 +1,38 @@
+{% macro empty(icon, title, message, href='', action='') %}
+<div class="empty-state"><i class="bi bi-{{ icon }}" aria-hidden="true"></i><h3>{{ title }}</h3><p>{{ message }}</p>
+{% if href %}<a class="btn btn-outline-primary" href="{{ href }}">{{ action }}</a>{% endif %}</div>
+{% endmacro %}
+
+{% macro camera(automatic=false) %}
+<section class="surface camera-panel">
+  <div class="section-heading"><h2>{{ 'Cámara inteligente' if automatic else 'Captura facial' }}</h2><span class="badge-soft" id="camera-state">Cámara apagada</span></div>
+  <div class="camera-stage">
+    <video id="video" autoplay playsinline muted hidden></video>
+    <img id="preview" alt="Vista previa de la captura" hidden>
+    <div id="reticle" class="reticle{{ ' dynamic-reticle' if automatic else '' }}" aria-hidden="true" hidden></div>
+    <div id="placeholder" class="camera-empty">
+      <i class="bi bi-person-bounding-box" aria-hidden="true"></i><strong>Encuadra tu rostro</strong>
+      <span>Usa luz frontal y mira hacia la cámara.</span>
+      <button id="camera-start" type="button" class="btn btn-primary"><i class="bi bi-camera-video" aria-hidden="true"></i> Activar cámara</button>
+    </div>
+    <div id="countdown" class="countdown" role="status" hidden></div>
+  </div>
+  <div class="camera-actions">
+    <button class="btn btn-outline-primary" id="camera-toggle" type="button">Activar cámara</button>
+    {% if not automatic %}<button class="btn btn-outline-primary" id="capture" type="button" disabled><i class="bi bi-camera" aria-hidden="true"></i> Capturar foto</button>{% endif %}
+  </div>
+</section>
+{% endmacro %}
+
+{% macro history_table(items, labels, detailed=false) %}
+{% if items %}
+<div class="table-responsive"><table class="table align-middle">
+<thead><tr><th scope="col">Operación</th><th scope="col">Perfil</th><th scope="col">Fecha UTC</th><th scope="col">Resultado</th><th scope="col">Distancia</th><th scope="col">Umbral</th>{% if detailed %}<th scope="col">Tiempo</th><th scope="col">Modelo</th>{% endif %}</tr></thead>
+<tbody>{% for item in items %}<tr>
+<td>#{{ item.id }}</td><td>{{ item.name }}</td><td>{{ item.created_at }}</td>
+<td><span class="outcome {{ item.result }}">{{ labels[item.result] }}</span></td><td>{{ '%.4f'|format(item.distance) }}</td><td>{{ '%.2f'|format(item.threshold) }}</td>
+{% if detailed %}<td>{{ '%.1f ms'|format(item.duration) if item.duration is not none else 'Sin medición' }}</td>
+<td><details><summary>{{ item.effective_model }}</summary><p class="detail-copy">Referencias comparadas: {{ item.reference_count or 'sin registro' }}.<br>Margen: {{ item.margin if item.margin is not none else 'sin registro' }}.</p></details></td>{% endif %}
+</tr>{% endfor %}</tbody></table></div>
+{% else %}{{ empty('clock-history', 'Aún no hay verificaciones', 'Las comparaciones completadas aparecerán aquí.') }}{% endif %}
+{% endmacro %}

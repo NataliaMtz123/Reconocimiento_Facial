@@ -1,0 +1,10 @@
+<div class="panel-grid">
+<section class="surface"><h2>Comparación facial</h2><p class="muted">Estos ajustes aplican a las próximas verificaciones. Las operaciones anteriores conservan sus parámetros.</p>
+<form id="settings-form">
+  <label for="umbral" class="form-label">Umbral de distancia coseno</label><input class="form-control" name="umbral" id="umbral" type="number" min="0.05" max="1" step="0.01" required value="{{ settings.threshold }}">
+  <label for="margen" class="form-label mt-3">Margen no concluyente</label><input class="form-control" name="margen" id="margen" type="number" min="0" max="0.20" step="0.01" required value="{{ settings.margin }}">
+  <p class="small muted mt-2">El margen se aplica a ambos lados del umbral. Usa cero para desactivar la zona no concluyente.</p>
+  <button class="btn btn-primary" type="submit">Guardar ajustes</button>
+</form></section>
+<section class="surface"><h2>Apariencia</h2><p class="muted">El modo de color se guarda en este navegador.</p><button class="btn btn-outline-primary" type="button" data-theme-toggle><i class="bi bi-circle-half" aria-hidden="true"></i> Alternar claro y oscuro</button></section>
+</div>
